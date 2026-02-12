@@ -1,8 +1,8 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: "http://localhost:8000/api",
-  timeout: 1000,
+  baseURL: `${process.env.NEXT_PUBLIC_ROUTE}/api`,
+  // timeout: 30000,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",

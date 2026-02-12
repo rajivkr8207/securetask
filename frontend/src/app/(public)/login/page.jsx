@@ -10,13 +10,16 @@ export default function LoginPage() {
     useroremail: "",
     password: "",
   });
+  const [loading, setLoading] = useState(false)
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true)
     await handlelogin(form);
+    setLoading(false)
   };
 
   return (
@@ -72,11 +75,12 @@ export default function LoginPage() {
           {/* Button */}
           <button
             type="submit"
+            disabled={loading}
             className="w-full py-2 rounded-lg 
                        bg-accent text-white font-medium
                        hover:opacity-90 transition"
           >
-            Login
+            {loading ? 'loading..': 'Login'}
           </button>
         </form>
 

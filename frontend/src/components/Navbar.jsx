@@ -111,8 +111,25 @@ export default function Navbar() {
                     </Link>
                   </>
                 );
+              } else if (!item.isauth && !user) {
+                return (
+                  <>
+                    <Link
+                      key={idx}
+                      href={item.path}
+                      className={`${item.btn ? "bg-accent text-white px-4 py-1 rounded-lg hover:opacity-90 transition" : "hover:text-accent transition"}`}
+                    >
+                      {item.name}
+                    </Link>
+                  </>
+                );
               }
             })}
+             {user && (
+              <button onClick={handleLogout} className="bg-accent text-white px-4 py-1 rounded-lg hover:opacity-90 transition">
+                Logout
+              </button>
+            )}
             <ThemeToggle />
           </div>
         </div>

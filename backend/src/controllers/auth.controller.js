@@ -60,7 +60,11 @@ const LoginController = async (req, res) => {
         })
     }
     const token = jwt.sign({ id: userAlredyExits._id }, process.env.JWT_SECRET, { expiresIn: '15d' })
-    res.cookie('securetodo', token)
+    res.cookie('securetodo', token, {
+        httpOnly: true,
+        secure: true,        
+        sameSite: "none",   
+    })
 
     return res.status(200).json({
         message: "user is login successfully",
@@ -84,7 +88,7 @@ const ProfileController = async (req, res) => {
 }
 
 
-const userController = async (req,res)=>{
+const userController = async (req, res) => {
     return res.status(200).json({ user: req.user });
 }
 

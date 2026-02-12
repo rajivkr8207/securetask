@@ -131,7 +131,7 @@ export default function TodosPage() {
               <div>
                 <button
                   onClick={() => handleToggleComplete(todo._id)}
-                  className={`w-14 h-2 relative rounded-md border flex  p-2 items-center justify-center
+                  className={`w-9 h-6 relative rounded-md border flex  p-2 items-center justify-center
       transition
       ${todo.completed
                       ? "bg-accent border-accent text-white"

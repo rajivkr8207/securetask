@@ -14,19 +14,22 @@ export default function RegisterPage() {
     email: "",
     password: "",
   });
-
+  const [loading, setLoading] = useState(false)
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true)
     try {
       const res = await RegisterUser(form)
       toast.success(res.message)
       router.push('/login')
     } catch (error) {
       console.error(error);
+    }finally {
+      setLoading(false)
     }
   };
 
@@ -120,11 +123,12 @@ export default function RegisterPage() {
           {/* Button */}
           <button
             type="submit"
+            disabled={loading}
             className="w-full py-2 rounded-lg
                        bg-accent text-white font-medium
                        hover:opacity-90 transition"
           >
-            Register
+            {loading ? 'loading...': 'Register'}
           </button>
 
         </form>
