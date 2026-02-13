@@ -11,6 +11,10 @@ const UserScheme = new mongoose.Schema({
         required: [true, "username is required"],
         unique: true
     },
+    isadmin: {
+        type: Boolean,
+        default: false
+    },
     email: {
         type: String,
         required: [true, "username is required"],
