@@ -1,7 +1,10 @@
 "use client";
 
+import UnauthorizedCard from "@/components/UnauthorizedCard";
+import { useAuth } from "@/context/AuthContext";
 import { AddTodos, CompletedTodo, DeletTodo, FetchTodos, UpdateTodo } from "@/lib/api/todo";
 import { Check, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
@@ -13,12 +16,21 @@ export default function TodosPage() {
 
   const [todos, setTodos] = useState([]);
   const [editingId, setEditingId] = useState(null);
+  const [loading, setLoading] = useState(false)
+  const [authen, setAuthen] = useState(true)
+
+  const { user } = useAuth()
+
+  const router = useRouter();
+
 
   async function fetchTodo() {
     try {
       const res = await FetchTodos();
+      console.log(res);
       setTodos(res.todos);
     } catch (error) {
+      setAuthen(false)
       console.error(error);
     }
   }
@@ -35,23 +47,32 @@ export default function TodosPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!form.title.trim()) return;
+    setLoading(true)
 
     if (editingId) {
-      const res = await UpdateTodo(editingId, form);
-      toast.success(res.message);
-      fetchTodo();
-      setEditingId(null);
+      try {
+        const res = await UpdateTodo(editingId, form);
+        toast.success(res.message);
+        fetchTodo();
+        setEditingId(null);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false)
+      }
     } else {
       try {
         await AddTodos(form);
         fetchTodo();
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoading(false)
       }
     }
 
+    setLoading(false)
     setForm({ title: "", description: "" });
   };
 
@@ -81,6 +102,11 @@ export default function TodosPage() {
       console.error(error);
     }
   }
+
+  if (!authen) {
+    return <UnauthorizedCard onLogin={() => router.push('/login')} />
+  }
+
   return (
     <div className="max-w-4xl mx-auto p-6">
       {/* Page Title */}
@@ -109,13 +135,16 @@ export default function TodosPage() {
 
           <button
             type="submit"
+            disabled={loading}
             className="bg-accent text-white px-6 py-2 rounded-lg"
           >
-            {editingId ? "Update Todo" : "Add Todo"}
+            {loading ?
+              "loading..." :
+              `${editingId ? "Update Todo" : "Add Todo"}`
+            }
           </button>
         </form>
       </div>
-
       {/* Todo List */}
       <div className="space-y-4">
         {todos.length === 0 && <p className="opacity-60">No todos yet.</p>}

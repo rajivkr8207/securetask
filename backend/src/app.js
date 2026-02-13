@@ -20,10 +20,9 @@ app.use(express.static('./public/front'))
 
 const AuthRouter = require('./routes/auth.route')
 const TodoRouter = require('./routes/todo.route')
-const AdminRouter = require('./routes/admin.route')
+
 app.use('/api/auth', AuthRouter)
 app.use('/api/todo', TodoRouter)
-app.use('/api/admin', AdminRouter)
 
 
 module.exports = app

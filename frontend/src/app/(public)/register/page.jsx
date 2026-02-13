@@ -28,7 +28,7 @@ export default function RegisterPage() {
       router.push('/login')
     } catch (error) {
       console.error(error);
-    }finally {
+    } finally {
       setLoading(false)
     }
   };
@@ -60,8 +60,9 @@ export default function RegisterPage() {
               name="fullname"
               value={form.fullname}
               onChange={handleChange}
-              placeholder="Rajiv Kumar"
+              placeholder="enter fullname"
               required
+              autoComplete="off"
               className="w-full px-4 py-2 rounded-lg
                          bg-transparent border border-soft
                          outline-none focus:ring-2
@@ -77,8 +78,9 @@ export default function RegisterPage() {
               name="username"
               value={form.username}
               onChange={handleChange}
-              placeholder="rajiv123"
+              placeholder="enter username"
               required
+              autoComplete="off"
               className="w-full px-4 py-2 rounded-lg
                          bg-transparent border border-soft
                          outline-none focus:ring-2
@@ -96,6 +98,7 @@ export default function RegisterPage() {
               onChange={handleChange}
               placeholder="you@example.com"
               required
+              autoComplete="off"
               className="w-full px-4 py-2 rounded-lg
                          bg-transparent border border-soft
                          outline-none focus:ring-2
@@ -113,6 +116,7 @@ export default function RegisterPage() {
               onChange={handleChange}
               placeholder="••••••••"
               required
+              autoComplete="off"
               className="w-full px-4 py-2 rounded-lg
                          bg-transparent border border-soft
                          outline-none focus:ring-2
@@ -128,7 +132,7 @@ export default function RegisterPage() {
                        bg-accent text-white font-medium
                        hover:opacity-90 transition"
           >
-            {loading ? 'loading...': 'Register'}
+            {loading ? 'loading...' : 'Register'}
           </button>
 
         </form>

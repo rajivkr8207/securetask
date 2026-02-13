@@ -48,6 +48,7 @@ export default function LoginPage() {
               onChange={handleChange}
               placeholder="you@example.com"
               required
+              autoComplete="off"
               className="w-full px-4 py-2 rounded-lg 
                          bg-transparent border border-soft
                          outline-none focus:ring-2 
@@ -65,6 +66,7 @@ export default function LoginPage() {
               onChange={handleChange}
               placeholder="••••••••"
               required
+              autoComplete="off"
               className="w-full px-4 py-2 rounded-lg 
                          bg-transparent border border-soft
                          outline-none focus:ring-2 

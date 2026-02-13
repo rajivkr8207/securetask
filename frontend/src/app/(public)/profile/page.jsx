@@ -1,7 +1,9 @@
 "use client";
 
+import ProfileSkeleton from "@/components/ProfileSkeleton";
+import UnauthorizedCard from "@/components/UnauthorizedCard";
 import { useAuth } from "@/context/AuthContext";
-import { LogoutUser, ProfileUser } from "@/lib/api/auth";
+import { ProfileUser } from "@/lib/api/auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -11,16 +13,24 @@ export default function ProfilePage() {
   const [UserData, setUserData] = useState(null);
   const { handleLogout } = useAuth();
   const router = useRouter();
+  const [loading, setLoading] = useState(false)
+  const [authen, setAuthen] = useState(true)
+
   async function fetchProfile() {
     try {
       const res = await ProfileUser();
       setUserData(res.user);
     } catch (error) {
+        setAuthen(false)
+
       console.error(error);
+    } finally {
+      setLoading(false)
     }
   }
   useEffect(() => {
     async function loadProfile() {
+      setLoading(true)
       await fetchProfile();
     }
     loadProfile();
@@ -38,7 +48,15 @@ export default function ProfilePage() {
   //   console.log("Update profile clicked");
   // };
 
-  return (
+  if (loading){
+    return <>
+    <ProfileSkeleton/>
+    </>
+  }
+    if (!authen) {
+    return <UnauthorizedCard onLogin={()=>router.push('/login')} />
+  }
+    return (
     <div className="max-w-3xl mx-auto p-6">
       {/* Page Title */}
       <h1 className="text-3xl font-bold mb-6">My Profile</h1>
