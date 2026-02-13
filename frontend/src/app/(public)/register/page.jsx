@@ -27,6 +27,7 @@ export default function RegisterPage() {
       toast.success(res.message)
       router.push('/login')
     } catch (error) {
+      toast.error('username or email is already taken')
       console.error(error);
     } finally {
       setLoading(false)

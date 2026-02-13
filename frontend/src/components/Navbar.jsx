@@ -41,7 +41,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
           {/* Logo */}
           <Link href="/" className="text-xl font-bold">
-            <span className="text-accent">Todo</span>App
+            <span className="text-accent">Secure</span>Todo
           </Link>
 
           {/* Desktop Links */}

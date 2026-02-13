@@ -19,7 +19,6 @@ export default function TodosPage() {
   const [loading, setLoading] = useState(false)
   const [authen, setAuthen] = useState(true)
 
-  const { user } = useAuth()
 
   const router = useRouter();
 
@@ -27,7 +26,6 @@ export default function TodosPage() {
   async function fetchTodo() {
     try {
       const res = await FetchTodos();
-      console.log(res);
       setTodos(res.todos);
     } catch (error) {
       setAuthen(false)
